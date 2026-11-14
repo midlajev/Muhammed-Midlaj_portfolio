@@ -1,0 +1,113 @@
+feature,area,priority,original,clone,notes
+Email and password login with reset,core,must,yes,no,S01
+Roles and permissions (admin owner PM site engineer purchase stores accounts HR),core,must,yes,no,S44; field- and module-level access
+Home dashboard with KPIs and my approvals,core,must,yes,no,S02
+Unified approvals inbox,core,must,partial,no,S03; Odoo spreads approvals across apps (approvals doc 404)
+Configurable approval rules by document type amount and over-budget,core,must,partial,no,S44; used by MR PO VO expense leave subcon bill
+Activity log and comments on every document (audit trail),core,must,yes,no,chatter pattern src 1 17
+Number sequences per document type,core,must,yes,no,S44; invoice and bill sequences src 16
+PDF output for quote PO invoice payslip,core,must,yes,no,own layouts; not Odoo's
+Search filter group-by and saved filters on lists,core,must,yes,no,all lists
+CSV import and export,core,should,yes,no,masters and opening balances
+Lead pipeline kanban with stages and lost reason,pre-sales,must,yes,no,S04 S05
+Site measurement records with photos,pre-sales,should,no,no,S06; src: domain
+Rate library (material labour subcontract overhead),estimating,must,no,no,S08; src: domain
+BOQ builder with sections items quantities rates and margin,estimating,must,partial,no,S07; Odoo has quote sections and margins but no BOQ
+Estimate versions,estimating,must,no,no,S07; v1 v2 v3 kept
+Quotation from BOQ with terms and payment schedule,estimating,must,yes,no,S09 src 13
+Optional items on quotation,estimating,should,yes,no,src 13
+Client e-signature on quotation,estimating,should,yes,no,src 30
+Quotation expiry date,estimating,should,yes,no,src 13 quotation deadlines
+Create project from signed quote (budget milestones tasks seeded),projects,must,yes,no,F02; Odoo creates project/task on order src 14
+Project overview with status dot and smart buttons,projects,must,yes,no,S11 src 2
+Project status updates (on track at risk off track on hold done),projects,must,yes,no,src 2
+Project budget by cost head from BOQ,projects,must,yes,no,S12 src 2 20
+Budget vs committed vs actual,projects,must,partial,no,S12; committed cost is not in Odoo's profitability panel
+Project profitability (revenue cost margin),projects,must,yes,no,S11 src 3
+Tasks kanban with custom stages,projects,must,yes,no,S13 src 4
+Task statuses (in progress changes requested approved done cancelled),projects,must,yes,no,src 4
+Sub-tasks and task dependencies,projects,should,yes,no,src 1
+Gantt schedule,projects,should,yes,no,S13
+Milestones with deadlines and reached flag,projects,must,yes,no,src 2 14
+Daily progress report (manpower work done materials photos),site,must,no,no,S15; src: domain; Odoo field service worksheets are the nearest thing
+DPR works offline on mobile,site,should,no,no,F08 edge
+Variation orders with costing and client approval,site,must,no,no,S16; src: domain
+Snag list and handover checklist,site,should,no,no,S17; src: domain
+Project document folders with tags versions and share link,documents,must,yes,no,S18 src 29
+E-signature on handover and VO,documents,could,yes,no,src 30
+Material request from site against BOQ items,procurement,must,no,no,S19; src: domain
+Warn and require approval when MR exceeds BOQ quantity,procurement,must,no,no,F03 edge
+RFQ to several vendors with To Send Waiting Late dashboard,procurement,must,yes,no,S20 src 8
+Compare vendor quotes line by line,procurement,must,yes,no,S22 src 11
+Purchase order with project and approval,procurement,must,yes,no,S21 src 7
+Vendor and subcontractor master with pricelists,procurement,must,yes,no,S24 src 8
+Rate contracts (blanket orders),procurement,should,yes,no,S23 src 10
+Purchase templates,procurement,could,yes,no,src 7
+Reordering rules for store stock,procurement,could,yes,no,src 7 12
+Goods receipt to store or site with partial and backorder,inventory,must,yes,no,S25 src 12
+Project sites as stock locations,inventory,must,partial,no,S26; Odoo locations src 12
+Issue transfer and return material between store and sites,inventory,must,yes,no,S27
+Material issued posts cost to project,inventory,must,yes,no,src 3 analytic costs on moves
+Stock on hand and valuation by location,inventory,must,yes,no,S26 src 12
+Scrap and wastage,inventory,should,yes,no,src 12
+Landed costs (freight on materials),inventory,could,yes,no,src 12
+Lot or serial tracking,inventory,could,yes,no,src 12; e.g. appliances
+Subcontractor work orders with BOQ rates,subcontract,must,no,no,S28; src: domain
+Subcontractor measurement bills with advance recovery and retention,subcontract,must,no,no,S29; src: domain
+Advance (down payment) invoice,billing,must,yes,no,src 15
+Milestone invoice,billing,must,yes,no,src 14
+Progress % invoice (running bill),billing,must,partial,no,src: domain; Odoo bills by milestone or delivered quantity
+Deduct advance and retention on invoices,billing,must,partial,no,src 15 for advance; retention src: domain
+Bill approved variation orders,billing,must,no,no,F09
+Retention release invoice at handover,billing,should,no,no,F12
+Credit notes,billing,must,yes,no,src 16
+Payment follow-up and overdue reminders,billing,should,yes,no,src 16 17
+Chart of accounts and journals,accounting,must,yes,no,S35 src 16
+Double-entry posting from every document,accounting,must,yes,no,src 16
+Vendor bills from PO,accounting,must,yes,no,S32 src 18
+3-way matching (Should Be Paid yes no exception),accounting,should,yes,no,src 9
+Customer receipts and vendor payments with partial allocation,accounting,must,yes,no,S33 src 16
+Batch payments,accounting,could,yes,no,src 16
+Bank statement import and reconciliation,accounting,must,yes,no,S34 src 16
+Reconciliation models (auto-match rules),accounting,should,yes,no,src 16
+Taxes on sales and purchases,accounting,must,yes,no,src 16; country rules needed
+Withholding tax on vendor and subcontractor payments,accounting,should,yes,no,src 16
+Multi-currency for imported materials,accounting,could,yes,no,src 16
+Fixed assets and depreciation (tools equipment vehicles),accounting,could,yes,no,src 16
+Period lock and year-end closing,accounting,should,yes,no,src 16
+P&L balance sheet trial balance general ledger,accounting,must,yes,no,S36 src 16 17
+Aged receivable and aged payable,accounting,must,yes,no,src 18
+Tax report export,accounting,should,yes,no,src 16; export only
+Cash flow report and forecast,accounting,should,partial,no,S36 S43
+Financial budgets,accounting,could,yes,no,src 20
+Expense claims with receipt and project,expenses,must,yes,no,S37 src 21
+Expense approval and posting,expenses,must,yes,no,src 22
+Reimburse expenses individually or in payslip,expenses,should,yes,no,src 21
+Re-invoice expenses to client,expenses,could,yes,no,src 21
+Employee directory and profile (work private contract documents),hr,must,yes,no,S38 src 24
+Departments and managers,hr,must,yes,no,src 24
+Onboarding and offboarding checklists,hr,could,yes,no,src 24
+Equipment issued to employees,hr,could,yes,no,src 24
+Attendance check in and out (mobile and kiosk),hr,should,yes,no,S39 src 25
+Site labour muster roll by project,hr,must,no,no,S39; src: domain
+Overtime approval,hr,should,yes,no,src 25
+Timesheets per project and task with cost,hr,must,yes,no,S40 src 5 3
+Leave types allocations requests and approval,hr,should,yes,no,S41 src 26
+Public holidays,hr,should,yes,no,src 26
+Payroll contracts structures and salary rules,hr,should,yes,no,S42 src 27
+Monthly payslip batch with accounting entry,hr,should,yes,no,src 27
+Salary advances and deductions,hr,should,yes,no,src 27 salary attachments
+Labour cost allocated to projects,hr,must,partial,no,via timesheets src 3
+Recruitment pipeline,hr,could,yes,no,src 28
+Appraisals,hr,could,yes,no,src 23
+Analytics hub with pivot charts and global filters,analytics,should,yes,no,S43 src 31
+Cross-project profitability and budget vs actual report,analytics,must,partial,no,S43
+Procurement spend by vendor project and category,analytics,should,yes,no,src 7 reports
+Receivables and payables dashboard,analytics,should,yes,no,S02 S43
+Export any report to Excel or CSV,analytics,must,yes,no,S36 S43
+Statutory e-filing and e-invoicing networks,accounting,skip,yes,skip,country localisation packages; export files instead
+Live bank feeds via aggregators,accounting,skip,yes,skip,third-party aggregators; start with statement import
+Odoo app store IAP and partner network,core,skip,yes,skip,not part of the product you can rebuild
+Manufacturing POS eCommerce marketplace connectors,core,skip,yes,skip,not requested
+Fleet management,hr,skip,yes,skip,not requested; add later if vehicles matter
+Design tools (moodboards renders product selection),design,skip,no,skip,excluded by the brief
