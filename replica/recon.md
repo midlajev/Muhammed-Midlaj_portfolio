@@ -5,7 +5,9 @@ whole business except design: leads and estimates (BOQ), projects and site
 execution, procurement, stores, subcontractors, client billing, accounts, HR
 and payroll, and analytics. Design tools (moodboards, product selection,
 renders) are out of scope.
-For: one interiors company, for internal use only (one company, not multi-tenant SaaS).
+For: one interiors company in Dubai, UAE, for internal use only (one company, not multi-tenant SaaS).
+Base currency is AED. UAE rules apply: 5% VAT, corporate tax, e-invoicing,
+WPS payroll and end-of-service gratuity. See "UAE requirements" below.
 Date: 2026-11-14
 
 ## Sources
@@ -55,6 +57,11 @@ documented in Odoo.
 | 30 | Sign | https://www.odoo.com/documentation/18.0/applications/productivity/sign.html | e-sign templates, roles, sign order |
 | 31 | Spreadsheet | https://www.odoo.com/documentation/18.0/applications/productivity/spreadsheet.html | pivot tables, global filters, charts on live data |
 | 32 | Knowledge | https://www.odoo.com/documentation/18.0/applications/productivity/knowledge.html | internal SOPs (could) |
+| 33 | UAE fiscal localisation | https://www.odoo.com/documentation/18.0/applications/finance/fiscal_localizations/united_arab_emirates.html | UAE chart of accounts, 5% VAT group, Central Bank FX rates, bilingual English/Arabic invoices with VAT per line |
+| 34 | UAE payroll localisation | https://www.odoo.com/documentation/18.0/applications/hr/payroll/payroll_localizations/united_arab_emirates.html | end-of-service gratuity and monthly provision, annual leave provision, sick leave tiers, social insurance for nationals, DEWS, WPS report |
+| 35 | UAE e-invoicing timeline (secondary) | https://www.hawksford.com/insights-and-guides/uae-e-invoicing | e-invoicing through an Accredited Service Provider (ASP); dates below. Confirm with the FTA and your accountant |
+| 36 | UAE e-invoicing timeline (secondary) | https://tallysolutions.com/mena/uae-vat/uae-e-invoicing-timeline-2026-2027-complete-phase-by-phase-implementation-guide/ | phase-by-phase dates, used to cross-check row 35 |
+| 37 | UAE corporate tax (secondary) | https://gulfnews.com/business/uae-corporate-tax-key-deadlines-thresholds-and-filing-rules-businesses-need-to-know-1.500668857 | 0% up to AED 375,000, 9% above; filed on EmaraTax within 9 months of year end |
 | — | Approvals | https://www.odoo.com/documentation/18.0/applications/productivity/approvals.html | returned 404. Approval rules are inferred from the expense, time off and PO flows. |
 
 There are no screenshots yet. `replica/screens/` is empty. Add screenshots
@@ -281,8 +288,10 @@ MoveLine       id, move_id, account_id, debit, credit, tax_ids, analytic_distrib
 Payment        id, partner_id, journal_id, amount, date, state, reconciled_move_ids
 BankStatementLine id, journal_id, date, amount, label, matched_payment_id
                evidence: src 16                                       confidence: high
-Tax            id, name, rate, type (sale | purchase), withholding
-               evidence: src 16                                       confidence: high (rules vary by country)
+Tax            id, name, rate (5 | 0 | exempt), type (sale | purchase), reverse_charge
+               evidence: src 16, 33                                   confidence: high
+EInvoice       id, move_id, asp_reference, status (pending | submitted | cleared | rejected), payload, response, sent_at
+               evidence: src 35-36                                    confidence: medium (depends on the chosen ASP's API)
 Expense        id, employee_id, project_id, category_id, amount, receipt, report_id, state (draft | reported | approved | done | refused)
 ExpenseReport  id, employee_id, state (to submit | submitted | approved | posted | done | refused)
                evidence: src 21, 22                                   confidence: high
@@ -292,7 +301,11 @@ Attendance     id, employee_id, check_in, check_out, project_id, overtime
 Timesheet      id, employee_id, project_id, task_id, date, hours, cost (hours × cost_per_hour)
 LeaveType / Allocation / LeaveRequest  id, employee_id, type_id, from, to, days, state (to approve | approved | refused | cancelled)
 Payslip / PayslipBatch  id, employee_id, period, lines (rule, amount), state (draft | waiting | done | paid | cancel)
-               evidence: src 23-27, 5                                 confidence: high (payroll rules: guess until country known)
+               evidence: src 23-27, 5, 34 (UAE: gratuity, provisions, WPS, sick leave tiers)   confidence: high
+EmployeeDocument id, employee_id, type (passport | residence visa | Emirates ID | labour card | medical insurance), number, issue_date, expiry_date, file
+               evidence: src: domain                                  confidence: medium
+Permit         id, project_id, authority (landlord/developer | Dubai Municipality | Civil Defence | DEWA | free zone), reference, status (to apply | applied | approved | expired), fee, expiry_date, documents
+               evidence: src: domain                                  confidence: medium
 ApprovalRule   id, document_type, condition (amount > x, over-budget), approver_role, sequence
                evidence: src 22, 26, 8 (to approve) — approvals page 404   confidence: medium
 AuditLog       id, user_id, model, record_id, action, before, after, at
@@ -315,15 +328,84 @@ budget vs actual and analytics all read from those analytic lines.
 
 ## Feature matrix
 
-See `features.csv`. That is 112 rows: must 62, should 30, could 14, skip 6.
+See `features.csv`. That is 126 rows: must 68, should 37, could 14, skip 7.
+
+## UAE requirements (Dubai)
+
+Rows 33-34 come from Odoo's docs. Rows 35-37 are secondary sources and
+change often, so **confirm them with your accountant or tax agent before the
+build.** None of this is tax advice.
+
+**VAT (FTA)**
+- Standard rate 5%, plus zero-rated and exempt codes. Tax invoices show the
+  company TRN, the client TRN and VAT on every line, in English, Arabic or
+  both (src 33).
+- Reverse charge on imported materials and services.
+- A VAT return report shaped like the FTA return, exported for filing on
+  EmaraTax. The ERP doesn't file it.
+
+**E-invoicing (mandatory, through an Accredited Service Provider)**
+- Businesses with revenue of AED 50M or more had to appoint an ASP by
+  30 Oct 2026 and go live on **1 Jan 2027**. Everyone else appoints by
+  31 Mar 2027 and goes live on **1 Jul 2027** (src 35-36).
+- The ERP produces structured invoices and credit notes and sends them to the
+  chosen ASP's API. It stores the clearance status and ID the ASP returns.
+- The ERP can't **be** the ASP. That is an accredited third party.
+- This moves from "out of scope" to **must**. Every client invoice and
+  credit note depends on it, so it has to be in place before your go-live date.
+
+**Corporate tax**
+- 0% on taxable income up to AED 375,000 and 9% above it. You have to
+  register and file even under the threshold, within 9 months of year end on
+  EmaraTax (src 37).
+- The ERP needs clean year-end accounts and a tax adjustments worksheet
+  (non-deductible expenses and similar). Filing itself stays manual.
+
+**No withholding tax.** The UAE doesn't apply withholding tax, so that row is now `skip`.
+
+**Payroll (UAE labour law, src 34)**
+- **WPS:** salaries are paid through the Wages Protection System. The ERP
+  generates the WPS salary file (SIF) per batch, using the employer ID, the
+  salaries bank account and each employee's ID and IBAN.
+- **End-of-service gratuity:** nothing in the first year. Years 1 to 5 earn
+  21 days of basic pay per year; after 5 years it is 30 days per year. Daily
+  basic is monthly basic ÷ 30, or a daily rate set on the contract. Calculated
+  when an employee leaves, with a separate end-of-service payslip.
+- **Monthly provisions:** the gratuity provision and annual leave provision
+  are booked every month as company liabilities. They don't appear on the
+  employee's payslip.
+- **Sick leave:** 15 days fully paid, then 30 days at 50%, then 45 days unpaid.
+- **Unpaid leave:** deducted from pay. Annual leave balance is settled when an employee leaves.
+- **Overtime** is added as work entries.
+- **Social insurance applies only to UAE and GCC nationals.** For a company
+  outside Abu Dhabi (so Dubai), the employer pays 12.5% and the employee 5%
+  of basic plus allowances. **DEWS** applies only to DIFC companies.
+- **Allowances** such as housing, transport and site allowance are set on
+  the contract and pass through to the WPS file.
+
+**HR document expiry (src: domain)**
+Track expiry dates and send alerts for passports, residence visas, Emirates
+IDs, labour cards and work permits, medical insurance, and trade and
+contractor licences. In the UAE this is a daily HR job.
+
+**Project permits (src: domain)**
+Dubai fit-outs need approvals before work starts: the landlord or
+master-developer fit-out NOC, Dubai Municipality or free-zone authority
+permits, Dubai Civil Defence for fire and life safety, and DEWA for power.
+Each project gets a permits checklist, with documents, fees and expiry,
+before it can move to "on site".
+
+**Currency**
+AED is the base currency. USD, EUR and CNY are common for imported
+furniture and materials, using Central Bank of the UAE exchange rates (src 33).
 
 ## Out of scope (cannot or should not be cloned)
 
 - **Design work.** Moodboards, renders, product selection and space planning, as you asked.
-- **Statutory e-filing and government portals.** That means e-invoicing
-  networks, tax return submission and payroll statutory uploads. Odoo
-  provides these as per-country localisation packages. Build exports in the
-  required format, not live filing, unless you name the country and its API.
+- **Government filing itself.** VAT and corporate tax returns go through
+  EmaraTax, WPS through your bank or exchange house, and e-invoices through
+  the ASP you appoint. The ERP produces the files and the ASP integration.
+  It doesn't file anything with government portals directly.
 - **Bank feeds.** Odoo uses third-party aggregators for these (Ponto, Basiq).
   Start with statement file import (CSV/OFX). A live feed needs your bank's
   own API and an agreement with them.
@@ -334,7 +416,7 @@ See `features.csv`. That is 112 rows: must 62, should 30, could 14, skip 6.
 ## Size
 
 - **Size: XL.** One build would take more than a quarter, so this needs rescoping.
-- **Counts:** 44 screens, 13 flows, about 40 entities.
+- **Counts:** 44 screens, 13 flows, about 43 entities.
 
 The hard parts:
 
@@ -345,9 +427,10 @@ The hard parts:
 2. **Project costing everywhere.** Analytic distribution has to work on every
    cost document. Committed cost (open POs and work orders) has to show
    separately from actual cost, so budget vs actual can be trusted.
-3. **Tax and payroll rules.** These are entirely country-specific: GST/VAT,
-   withholding/TDS, payroll deductions and statutory reports. **I need to
-   know which country** before these can be specified.
+3. **UAE compliance.** That means 5% VAT with bilingual tax invoices,
+   **e-invoicing through an ASP** (live 1 Jan 2027 or 1 Jul 2027, depending
+   on revenue), WPS salary files, gratuity, and the leave and gratuity
+   provisions. The e-invoicing date sets the deadline for the whole build.
 4. **Configurable approvals.** Rules by amount, role and over-budget, used by
    MR, PO, VO, expense, leave and subcontract bills.
 5. **Inventory with project sites as locations.** Stock valuation, partial
@@ -362,8 +445,17 @@ A phased plan that keeps each phase shippable:
   projects with budgets, the DPR, material requests, RFQ/PO, GRN, stock to
   site, client billing (advance, milestone, progress), receipts, expenses,
   timesheets and project profitability.
+  Phase 1 also includes UAE VAT on quotes and invoices, bilingual tax
+  invoices, the project permits checklist, and employee document expiry.
 - **Phase 2 (size M, money).** Full accounting: S32 with 3-way matching, S34,
-  S35, S36, taxes, subcontractor work orders and bills (S28-S29), retention,
+  S35, S36, the VAT return export, the corporate tax worksheet, **ASP
+  e-invoicing**, subcontractor work orders and bills (S28-S29), retention,
   and variation orders.
-- **Phase 3 (size M, people).** Employees, attendance kiosk, leave and
-  payroll (S38, S39, S41, S42), plus the full analytics hub.
+- **Phase 3 (size M, people).** Employees, attendance kiosk, leave and UAE
+  payroll with WPS files, gratuity and provisions (S38, S39, S41, S42), plus
+  the full analytics hub.
+
+**Timing.** E-invoicing has a legal deadline. If you'll be invoicing from the
+ERP by your go-live date (1 Jan 2027 for revenue of AED 50M or more,
+otherwise 1 Jul 2027), the ASP integration has to be ready by then. Until it
+is, keep billing in your current invoicing system.

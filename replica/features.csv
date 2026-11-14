@@ -33,6 +33,7 @@ Daily progress report (manpower work done materials photos),site,must,no,no,S15;
 DPR works offline on mobile,site,should,no,no,F08 edge
 Variation orders with costing and client approval,site,must,no,no,S16; src: domain
 Snag list and handover checklist,site,should,no,no,S17; src: domain
+Project permits checklist (landlord or developer NOC and Dubai Municipality and Civil Defence and DEWA),site,must,no,no,src: domain; blocks moving a project to on site
 Project document folders with tags versions and share link,documents,must,yes,no,S18 src 29
 E-signature on handover and VO,documents,could,yes,no,src 30
 Material request from site against BOQ items,procurement,must,no,no,S19; src: domain
@@ -70,9 +71,14 @@ Customer receipts and vendor payments with partial allocation,accounting,must,ye
 Batch payments,accounting,could,yes,no,src 16
 Bank statement import and reconciliation,accounting,must,yes,no,S34 src 16
 Reconciliation models (auto-match rules),accounting,should,yes,no,src 16
-Taxes on sales and purchases,accounting,must,yes,no,src 16; country rules needed
-Withholding tax on vendor and subcontractor payments,accounting,should,yes,no,src 16
-Multi-currency for imported materials,accounting,could,yes,no,src 16
+Taxes on sales and purchases,accounting,must,yes,no,src 16 33; UAE VAT 5% standard plus zero-rated and exempt
+UAE tax invoice with company and client TRN and VAT per line in English and Arabic,accounting,must,yes,no,src 33
+Reverse charge VAT on imported goods and services,accounting,must,yes,no,UAE VAT; confirm treatment with accountant
+VAT return report in FTA layout exported for EmaraTax,accounting,must,yes,no,src 33; export only
+E-invoicing through an Accredited Service Provider (send invoices and credit notes and store clearance status),accounting,must,partial,no,src 35 36; live 1 Jan 2027 if revenue AED 50M+ else 1 Jul 2027
+Corporate tax worksheet (0% to AED 375k then 9%) from year-end accounts,accounting,should,no,no,src 37; filing stays manual on EmaraTax
+Withholding tax on vendor and subcontractor payments,accounting,skip,yes,skip,the UAE applies no withholding tax
+Multi-currency for imported materials (AED base with Central Bank of the UAE rates),accounting,should,yes,no,src 16 33
 Fixed assets and depreciation (tools equipment vehicles),accounting,could,yes,no,src 16
 Period lock and year-end closing,accounting,should,yes,no,src 16
 P&L balance sheet trial balance general ledger,accounting,must,yes,no,S36 src 16 17
@@ -97,6 +103,14 @@ Public holidays,hr,should,yes,no,src 26
 Payroll contracts structures and salary rules,hr,should,yes,no,S42 src 27
 Monthly payslip batch with accounting entry,hr,should,yes,no,src 27
 Salary advances and deductions,hr,should,yes,no,src 27 salary attachments
+WPS salary file (SIF) per payslip batch,hr,should,yes,no,src 34; employer ID plus employee IDs and IBANs
+End-of-service gratuity on leaving (21 days per year for years 1-5 then 30 days),hr,should,yes,no,src 34
+Monthly gratuity and annual leave provisions posted to accounts,hr,should,yes,no,src 34
+Sick leave tiers (15 days full pay then 30 at half then 45 unpaid),hr,should,yes,no,src 34
+Social insurance for UAE and GCC nationals (12.5% employer and 5% employee in Dubai),hr,could,yes,no,src 34; only if you employ nationals
+Contract allowances (housing transport site) passed through to WPS file,hr,should,yes,no,src 34
+Employee document expiry alerts (passport visa Emirates ID labour card insurance),hr,must,no,no,src: domain
+Company and contractor licence expiry tracking,core,should,no,no,src: domain
 Labour cost allocated to projects,hr,must,partial,no,via timesheets src 3
 Recruitment pipeline,hr,could,yes,no,src 28
 Appraisals,hr,could,yes,no,src 23
@@ -105,7 +119,7 @@ Cross-project profitability and budget vs actual report,analytics,must,partial,n
 Procurement spend by vendor project and category,analytics,should,yes,no,src 7 reports
 Receivables and payables dashboard,analytics,should,yes,no,S02 S43
 Export any report to Excel or CSV,analytics,must,yes,no,S36 S43
-Statutory e-filing and e-invoicing networks,accounting,skip,yes,skip,country localisation packages; export files instead
+Filing returns directly with government portals (EmaraTax and WPS),accounting,skip,yes,skip,export files and file manually or through bank; e-invoicing goes via the ASP row above
 Live bank feeds via aggregators,accounting,skip,yes,skip,third-party aggregators; start with statement import
 Odoo app store IAP and partner network,core,skip,yes,skip,not part of the product you can rebuild
 Manufacturing POS eCommerce marketplace connectors,core,skip,yes,skip,not requested
