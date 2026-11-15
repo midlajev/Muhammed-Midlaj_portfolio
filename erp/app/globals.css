@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+/*
+  Design tokens. Placeholder set until /replica-design runs; components use
+  these names only (bg-surface, text-ink, border-line, ...), never raw values.
+*/
+:root {
+  --c-canvas: #f6f7f9;
+  --c-surface: #ffffff;
+  --c-surface-2: #f0f2f5;
+  --c-ink: #14181f;
+  --c-ink-2: #4a5361;
+  --c-muted: #6b7482;
+  --c-line: #dde1e7;
+  --c-primary: #1f5f8b;
+  --c-primary-ink: #ffffff;
+  --c-primary-soft: #e3eef6;
+  --c-success: #1d7a46;
+  --c-success-soft: #e2f3e9;
+  --c-warning: #9a6200;
+  --c-warning-soft: #fbf0d9;
+  --c-danger: #b42318;
+  --c-danger-soft: #fbe5e3;
+  --c-focus: #2b7bb9;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --c-canvas: #0f1216;
+    --c-surface: #171b21;
+    --c-surface-2: #1f242c;
+    --c-ink: #e8ebef;
+    --c-ink-2: #b7bec8;
+    --c-muted: #8d96a3;
+    --c-line: #2c323b;
+    --c-primary: #6aaedc;
+    --c-primary-ink: #0b1620;
+    --c-primary-soft: #183247;
+    --c-success: #5cc58a;
+    --c-success-soft: #15301f;
+    --c-warning: #e0a83a;
+    --c-warning-soft: #33270f;
+    --c-danger: #f07a70;
+    --c-danger-soft: #3a1714;
+    --c-focus: #8cc4ea;
+  }
+}
+
+@theme inline {
+  --color-canvas: var(--c-canvas);
+  --color-surface: var(--c-surface);
+  --color-surface-2: var(--c-surface-2);
+  --color-ink: var(--c-ink);
+  --color-ink-2: var(--c-ink-2);
+  --color-muted: var(--c-muted);
+  --color-line: var(--c-line);
+  --color-primary: var(--c-primary);
+  --color-primary-ink: var(--c-primary-ink);
+  --color-primary-soft: var(--c-primary-soft);
+  --color-success: var(--c-success);
+  --color-success-soft: var(--c-success-soft);
+  --color-warning: var(--c-warning);
+  --color-warning-soft: var(--c-warning-soft);
+  --color-danger: var(--c-danger);
+  --color-danger-soft: var(--c-danger-soft);
+  --color-focus: var(--c-focus);
+  --radius-control: 0.375rem;
+  --radius-card: 0.625rem;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Naskh Arabic", sans-serif;
+  --text-2xs: 0.6875rem;
+}
+
+html, body { background: var(--c-canvas); color: var(--c-ink); }
+:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 2px; }
+.tabular { font-variant-numeric: tabular-nums; }
+
+@media print {
+  .no-print { display: none !important; }
+  html, body { background: #fff; color: #000; }
+}

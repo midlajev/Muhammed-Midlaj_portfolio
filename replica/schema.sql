@@ -1161,12 +1161,17 @@ create table analytic_lines (
 create index on analytic_lines (project_id, kind, cost_head);
 create index on analytic_lines (company_id, line_date);
 
--- Committed = open PO lines not yet billed + open work orders not yet billed.
+-- Committed = ordered but not yet received or billed, whichever came first.
+-- Goods become actual project cost when received (stock move), services when
+-- billed, so subtracting the larger of the two never counts a cost twice.
+-- A vendor bill for goods already received posts to a goods-received clearing
+-- account, not to project cost again.
 create view project_committed as
 select po.company_id, po.project_id, pol.cost_head,
-       sum(round((pol.quantity - pol.qty_billed) * pol.unit_price * po.fx_rate))::bigint as committed
+       sum(round((pol.quantity - greatest(pol.qty_received, pol.qty_billed)) * pol.unit_price * po.fx_rate))::bigint as committed
   from purchase_orders po join purchase_order_lines pol on pol.purchase_order_id = po.id
- where po.state in ('purchase','locked') and po.project_id is not null and pol.quantity > pol.qty_billed
+ where po.state in ('purchase','locked') and po.project_id is not null
+   and pol.quantity > greatest(pol.qty_received, pol.qty_billed)
  group by po.company_id, po.project_id, pol.cost_head
 union all
 select wo.company_id, wo.project_id, 'subcontract'::cost_head,

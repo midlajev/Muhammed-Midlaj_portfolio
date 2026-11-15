@@ -1,34 +1,34 @@
 feature,area,priority,original,clone,notes
-Email and password login with reset,core,must,yes,no,S01
-Roles and permissions (admin owner PM site engineer purchase stores accounts HR),core,must,yes,no,S44; field- and module-level access
-Home dashboard with KPIs and my approvals,core,must,yes,no,S02
-Unified approvals inbox,core,must,partial,no,S03; Odoo spreads approvals across apps (approvals doc 404)
+Email and password login with reset,core,must,yes,partial,S01; build: sign-in and sessions work; password reset and Supabase Auth not yet
+Roles and permissions (admin owner PM site engineer purchase stores accounts HR),core,must,yes,partial,S44; field- and module-level access; build: role matrix + project-member scoping enforced; no admin screen to manage users yet
+Home dashboard with KPIs and my approvals,core,must,yes,yes,S02; build: S02: KPIs + per-role work queues
+Unified approvals inbox,core,must,partial,partial,S03; Odoo spreads approvals across apps (approvals doc 404); build: work queues on the dashboard; S03 inbox and rule engine not yet
 Configurable approval rules by document type amount and over-budget,core,must,partial,no,S44; used by MR PO VO expense leave subcon bill
-Activity log and comments on every document (audit trail),core,must,yes,no,chatter pattern src 1 17
-Number sequences per document type,core,must,yes,no,S44; invoice and bill sequences src 16
-PDF output for quote PO invoice payslip,core,must,yes,no,own layouts; not Odoo's
+Activity log and comments on every document (audit trail),core,must,yes,partial,chatter pattern src 1 17; build: audit_log written on key actions; no comments or log UI yet
+Number sequences per document type,core,must,yes,yes,"S44; invoice and bill sequences src 16; build: gapless, per type per year, inside the posting transaction"
+PDF output for quote PO invoice payslip,core,must,yes,partial,own layouts; not Odoo's; build: printable quote and tax invoice (browser print to PDF); PO and payslip not yet
 Search filter group-by and saved filters on lists,core,must,yes,no,all lists
 CSV import and export,core,should,yes,no,masters and opening balances
-Lead pipeline kanban with stages and lost reason,pre-sales,must,yes,no,S04 S05
+Lead pipeline kanban with stages and lost reason,pre-sales,must,yes,partial,S04 S05; build: list with stages and lost reason; kanban view not yet
 Site measurement records with photos,pre-sales,should,no,no,S06; src: domain
 Rate library (material labour subcontract overhead),estimating,must,no,no,S08; src: domain
-BOQ builder with sections items quantities rates and margin,estimating,must,partial,no,S07; Odoo has quote sections and margins but no BOQ
-Estimate versions,estimating,must,no,no,S07; v1 v2 v3 kept
-Quotation from BOQ with terms and payment schedule,estimating,must,yes,no,S09 src 13
-Optional items on quotation,estimating,should,yes,no,src 13
-Client e-signature on quotation,estimating,should,yes,no,src 30
-Quotation expiry date,estimating,should,yes,no,src 13 quotation deadlines
-Create project from signed quote (budget milestones tasks seeded),projects,must,yes,no,F02; Odoo creates project/task on order src 14
-Project overview with status dot and smart buttons,projects,must,yes,no,S11 src 2
-Project status updates (on track at risk off track on hold done),projects,must,yes,no,src 2
-Project budget by cost head from BOQ,projects,must,yes,no,S12 src 2 20
-Budget vs committed vs actual,projects,must,partial,no,S12; committed cost is not in Odoo's profitability panel
-Project profitability (revenue cost margin),projects,must,yes,no,S11 src 3
+BOQ builder with sections items quantities rates and margin,estimating,must,partial,yes,S07; Odoo has quote sections and margins but no BOQ; build: S07
+Estimate versions,estimating,must,no,yes,S07; v1 v2 v3 kept; build: new version copies the previous lines
+Quotation from BOQ with terms and payment schedule,estimating,must,yes,partial,S09 src 13; build: default 30/40/25/5 schedule; editing the schedule not yet
+Optional items on quotation,estimating,should,yes,yes,"src 13; build: shown, excluded from total"
+Client e-signature on quotation,estimating,should,yes,partial,src 30; build: signature recorded by staff; client sign link not yet
+Quotation expiry date,estimating,should,yes,partial,src 13 quotation deadlines; build: valid-until set; nightly expiry job not yet
+Create project from signed quote (budget milestones tasks seeded),projects,must,yes,partial,"F02; Odoo creates project/task on order src 14; build: budget, milestones, site location, team and folder seeded; tasks not yet"
+Project overview with status dot and smart buttons,projects,must,yes,yes,S11 src 2; build: S11
+Project status updates (on track at risk off track on hold done),projects,must,yes,partial,src 2; build: health shown; update snapshots not yet
+Project budget by cost head from BOQ,projects,must,yes,yes,S12 src 2 20; build: S12 (on S11)
+Budget vs committed vs actual,projects,must,partial,yes,S12; committed cost is not in Odoo's profitability panel; build: committed = ordered not received; actual from analytic lines
+Project profitability (revenue cost margin),projects,must,yes,partial,S11 src 3; build: forecast margin and billed; revenue recognition comes with milestone billing
 Tasks kanban with custom stages,projects,must,yes,no,S13 src 4
 Task statuses (in progress changes requested approved done cancelled),projects,must,yes,no,src 4
 Sub-tasks and task dependencies,projects,should,yes,no,src 1
 Gantt schedule,projects,should,yes,no,S13
-Milestones with deadlines and reached flag,projects,must,yes,no,src 2 14
+Milestones with deadlines and reached flag,projects,must,yes,partial,src 2 14; build: milestones from the payment schedule; reached flag not yet
 Daily progress report (manpower work done materials photos),site,must,no,no,S15; src: domain; Odoo field service worksheets are the nearest thing
 DPR works offline on mobile,site,should,no,no,F08 edge
 Variation orders with costing and client approval,site,must,no,no,S16; src: domain
@@ -36,26 +36,26 @@ Snag list and handover checklist,site,should,no,no,S17; src: domain
 Project permits checklist (landlord or developer NOC and Dubai Municipality and Civil Defence and DEWA),site,must,no,no,src: domain; blocks moving a project to on site
 Project document folders with tags versions and share link,documents,must,yes,no,S18 src 29
 E-signature on handover and VO,documents,could,yes,no,src 30
-Material request from site against BOQ items,procurement,must,no,no,S19; src: domain
+Material request from site against BOQ items,procurement,must,no,partial,S19; src: domain; build: request by product per project; BOQ line link not yet
 Warn and require approval when MR exceeds BOQ quantity,procurement,must,no,no,F03 edge
 RFQ to several vendors with To Send Waiting Late dashboard,procurement,must,yes,no,S20 src 8
 Compare vendor quotes line by line,procurement,must,yes,no,S22 src 11
-Purchase order with project and approval,procurement,must,yes,no,S21 src 7
-Vendor and subcontractor master with pricelists,procurement,must,yes,no,S24 src 8
+Purchase order with project and approval,procurement,must,yes,partial,"S21 src 7; build: PO from approved request, confirm; amount-based approval rule not yet"
+Vendor and subcontractor master with pricelists,procurement,must,yes,partial,S24 src 8; build: seeded vendors used on POs; S24 screen not yet
 Rate contracts (blanket orders),procurement,should,yes,no,S23 src 10
 Purchase templates,procurement,could,yes,no,src 7
 Reordering rules for store stock,procurement,could,yes,no,src 7 12
-Goods receipt to store or site with partial and backorder,inventory,must,yes,no,S25 src 12
-Project sites as stock locations,inventory,must,partial,no,S26; Odoo locations src 12
+Goods receipt to store or site with partial and backorder,inventory,must,yes,partial,S25 src 12; build: partial receipt at site works; receipt into store and backorder documents not yet
+Project sites as stock locations,inventory,must,partial,yes,S26; Odoo locations src 12; build: created with each project
 Issue transfer and return material between store and sites,inventory,must,yes,no,S27
-Material issued posts cost to project,inventory,must,yes,no,src 3 analytic costs on moves
-Stock on hand and valuation by location,inventory,must,yes,no,S26 src 12
+Material issued posts cost to project,inventory,must,yes,partial,src 3 analytic costs on moves; build: goods received at site post cost to the project; issue from store not yet
+Stock on hand and valuation by location,inventory,must,yes,yes,S26 src 12; build: S26
 Scrap and wastage,inventory,should,yes,no,src 12
 Landed costs (freight on materials),inventory,could,yes,no,src 12
 Lot or serial tracking,inventory,could,yes,no,src 12; e.g. appliances
 Subcontractor work orders with BOQ rates,subcontract,must,no,no,S28; src: domain
 Subcontractor measurement bills with advance recovery and retention,subcontract,must,no,no,S29; src: domain
-Advance (down payment) invoice,billing,must,yes,no,src 15
+Advance (down payment) invoice,billing,must,yes,yes,src 15; build: S31: 30% advance + 5% VAT to customer advances
 Milestone invoice,billing,must,yes,no,src 14
 Progress % invoice (running bill),billing,must,partial,no,src: domain; Odoo bills by milestone or delivered quantity
 Deduct advance and retention on invoices,billing,must,partial,no,src 15 for advance; retention src: domain
@@ -63,19 +63,19 @@ Bill approved variation orders,billing,must,no,no,F09
 Retention release invoice at handover,billing,should,no,no,F12
 Credit notes,billing,must,yes,no,src 16
 Payment follow-up and overdue reminders,billing,should,yes,no,src 16 17
-Chart of accounts and journals,accounting,must,yes,no,S35 src 16
-Double-entry posting from every document,accounting,must,yes,no,src 16
+Chart of accounts and journals,accounting,must,yes,partial,S35 src 16; build: starter chart seeded; editing screen not yet; S35 journal list built
+Double-entry posting from every document,accounting,must,yes,partial,src 16; build: goods receipt and client invoice post balanced entries; the database refuses unbalanced posts
 Vendor bills from PO,accounting,must,yes,no,S32 src 18
 3-way matching (Should Be Paid yes no exception),accounting,should,yes,no,src 9
 Customer receipts and vendor payments with partial allocation,accounting,must,yes,no,S33 src 16
 Batch payments,accounting,could,yes,no,src 16
 Bank statement import and reconciliation,accounting,must,yes,no,S34 src 16
 Reconciliation models (auto-match rules),accounting,should,yes,no,src 16
-Taxes on sales and purchases,accounting,must,yes,no,src 16 33; UAE VAT 5% standard plus zero-rated and exempt
-UAE tax invoice with company and client TRN and VAT per line in English and Arabic,accounting,must,yes,no,src 33
+Taxes on sales and purchases,accounting,must,yes,partial,"src 16 33; UAE VAT 5% standard plus zero-rated and exempt; build: 5% VAT on quotes, POs and invoices"
+UAE tax invoice with company and client TRN and VAT per line in English and Arabic,accounting,must,yes,yes,src 33; build: printable bilingual tax invoice
 Reverse charge VAT on imported goods and services,accounting,must,yes,no,UAE VAT; confirm treatment with accountant
 VAT return report in FTA layout exported for EmaraTax,accounting,must,yes,no,src 33; export only
-E-invoicing through an Accredited Service Provider (send invoices and credit notes and store clearance status),accounting,must,partial,no,src 35 36; live 1 Jan 2027 if revenue AED 50M+ else 1 Jul 2027
+E-invoicing through an Accredited Service Provider (send invoices and credit notes and store clearance status),accounting,must,partial,partial,src 35 36; live 1 Jan 2027 if revenue AED 50M+ else 1 Jul 2027; build: posted invoices queued in einvoices; no ASP connected yet
 Corporate tax worksheet (0% to AED 375k then 9%) from year-end accounts,accounting,should,no,no,src 37; filing stays manual on EmaraTax
 Withholding tax on vendor and subcontractor payments,accounting,skip,yes,skip,the UAE applies no withholding tax
 Multi-currency for imported materials (AED base with Central Bank of the UAE rates),accounting,should,yes,no,src 16 33
